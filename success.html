@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to Premium | Llama Inc.</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦙</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #edf3f4; --card: #fff; --ink: #17303b; --muted: #516670; --line: #cfdcdf;
+    --plum: #8c2155; --plum-dark: #6d1841; --gold: #e9a820; --teal: #1f7a78; --sky: #7fb7c9;
+    --display: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3, .logo { font-family: var(--display); letter-spacing: -0.02em; line-height: 1.1; text-wrap: balance; }
+  .weave { height: 12px; background: repeating-linear-gradient(90deg, var(--plum) 0 36px, var(--gold) 36px 46px, var(--teal) 46px 74px, var(--ink) 74px 80px, var(--sky) 80px 98px, var(--gold) 98px 104px); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 22px; padding-bottom: 22px; }
+  .logo { font-size: 24px; font-weight: 700; text-decoration: none; }
+  nav { display: flex; gap: 24px; }
+  nav a { text-decoration: none; font-weight: 500; }
+  nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; padding-top: 48px; padding-bottom: 88px; }
+  h1 { font-size: clamp(38px, 5.6vw, 60px); }
+  .lede { font-size: 20px; color: var(--muted); margin: 20px 0 28px; max-width: 30em; }
+  .btn { display: inline-block; border: 2px solid var(--plum); border-radius: 10px; background: var(--plum); color: #fff; font: 600 17px/1.2 system-ui, sans-serif; padding: 14px 22px; text-decoration: none; cursor: pointer; text-align: center; }
+  .btn:hover { background: var(--plum-dark); border-color: var(--plum-dark); }
+  .btn.quiet { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn.quiet:hover { background: var(--ink); color: #fff; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+  .trip { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .trip h2 { font-size: 22px; }
+  .trip .top { padding: 20px 24px; border-bottom: 1px solid var(--line); }
+  .trip .top p, .stop p { color: var(--muted); font-size: 15px; }
+  .stop { display: grid; grid-template-columns: 62px 1fr; gap: 12px; padding: 14px 24px; }
+  .stop time { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .change { margin: 8px 16px 18px; background: #fdf3da; border-left: 5px solid var(--gold); border-radius: 8px; padding: 14px 16px; font-size: 16px; }
+
+  section.band { background: var(--card); padding: 80px 0; }
+  section h2 { font-size: clamp(30px, 4vw, 42px); }
+  .sub { color: var(--muted); margin-top: 12px; max-width: 36em; }
+  .plans { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; margin-top: 40px; align-items: start; }
+  .plan { border: 1px solid var(--line); border-radius: 16px; padding: 32px; }
+  .plan.premium { border: 2px solid var(--plum); }
+  .plan h3 { font-size: 26px; }
+  .price { font: 700 34px/1.2 var(--display); margin: 12px 0 4px; }
+  .plan ul { list-style: none; padding: 0; margin: 20px 0 28px; display: grid; gap: 10px; }
+  .plan li { padding-left: 26px; position: relative; }
+  .plan li::before { content: "✓"; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+  fieldset { border: 0; padding: 0; margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+  .opt { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 10px; padding: 14px; cursor: pointer; }
+  .opt:has(input:checked) { border-color: var(--plum); background: #fbf1f6; }
+  .opt input { accent-color: var(--plum); margin-top: 5px; }
+  .opt strong { display: block; font-size: 19px; }
+  .opt span span { color: var(--muted); font-size: 15px; }
+  .plan .btn { width: 100%; }
+  .fine { color: var(--muted); font-size: 15px; margin-top: 14px; }
+  #status:not(:empty) { margin-top: 14px; padding: 12px 14px; border-radius: 8px; background: #fdf3da; font-size: 16px; }
+  footer { padding: 36px 0 48px; color: var(--muted); font-size: 15px; }
+
+  @media (max-width: 800px) {
+    .hero, .plans { grid-template-columns: 1fr; }
+    .hero { padding-top: 24px; padding-bottom: 56px; gap: 40px; }
+    section.band { padding: 56px 0; }
+  }
+  @media (max-width: 460px) { fieldset { grid-template-columns: 1fr; } .plan { padding: 24px; } nav { gap: 16px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="/#top">🦙 Llama</a>
+    <nav><a href="/#pricing">Pricing</a></nav>
+  </div>
+</header>
+<main>
+  <section class="band">
+    <div class="wrap">
+      <h1>Your free trial has started.</h1>
+      <p class="sub">You have Premium for the next 7 days. If you don't cancel, your plan begins when the trial ends.</p>
+      <a class="btn" href="/" style="margin-top: 24px">Back to Llama</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Llama Inc. is a fictional company. This is a demo site, and no real payments are taken.</div></footer>
+</body>
+</html>

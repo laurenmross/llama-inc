@@ -116,7 +116,7 @@
           </ul>
           <a class="btn quiet" href="#top">Keep planning for free</a>
         </div>
-        <form class="plan premium" id="subscribe">
+        <form class="plan premium" id="subscribe" action="/api/create-checkout-session" method="POST">
           <h3>Premium</h3>
           <fieldset>
             <legend>Choose how you pay</legend>
@@ -140,11 +140,29 @@
 <footer><div class="wrap">Llama Inc. is a fictional company. This is a demo site, and no real payments are taken.</div></footer>
 
 <script>
-  // Checkout isn't connected yet. This is where the Stripe step will go.
-  document.getElementById('subscribe').addEventListener('submit', function (e) {
-    e.preventDefault();
-    document.getElementById('status').textContent = "Checkout isn't connected yet.";
+  var form = document.getElementById('subscribe');
+  var button = form.querySelector('button');
+  var label = button.textContent;
+
+  form.addEventListener('submit', function () {
+    button.disabled = true;
+    button.textContent = 'Opening checkout...';
   });
+
+  // Reset the button if the customer comes back with the browser's back button.
+  window.addEventListener('pageshow', function () {
+    button.disabled = false;
+    button.textContent = label;
+  });
+
+  var messages = {
+    canceled: "You haven't been charged. Start your free trial whenever you're ready.",
+    error: "We couldn't open checkout. Please try again."
+  };
+  var result = new URLSearchParams(location.search).get('checkout');
+  if (Object.prototype.hasOwnProperty.call(messages, result)) {
+    document.getElementById('status').textContent = messages[result];
+  }
 </script>
 </body>
 </html>

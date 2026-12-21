@@ -36,6 +36,14 @@ module.exports = async function handler(req, res) {
     cancel_url: `${origin}/?checkout=canceled#pricing`,
   });
 
+  // Save the marketing channel on the checkout session and the subscription.
+  const source = req.body && req.body.utm_source;
+  if (source) {
+    const channel = String(source).slice(0, 100);
+    params.set('metadata[utm_source]', channel);
+    params.set('subscription_data[metadata][utm_source]', channel);
+  }
+
   try {
     const response = await fetch('https://api.stripe.com/v1/checkout/sessions', {
       method: 'POST',

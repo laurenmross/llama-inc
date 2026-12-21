@@ -144,6 +144,16 @@
   var button = form.querySelector('button');
   var label = button.textContent;
 
+  // Pass the marketing channel (?utm_source=...) along with the form.
+  var source = new URLSearchParams(location.search).get('utm_source');
+  if (source) {
+    var input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = 'utm_source';
+    input.value = source;
+    form.appendChild(input);
+  }
+
   form.addEventListener('submit', function () {
     button.disabled = true;
     button.textContent = 'Opening checkout...';
